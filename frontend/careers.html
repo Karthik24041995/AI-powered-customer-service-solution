@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - StreamFlow</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">▶</span>
+                <span class="logo-text">StreamFlow</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-secondary" id="navSignInBtn">Sign In</button>
+                <button class="btn-primary" id="navStartTrialBtn">Start Free Trial</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Careers Header -->
+    <section class="careers-hero">
+        <div class="container">
+            <div class="careers-hero-content">
+                <h1 class="careers-hero-title">Join Our Team</h1>
+                <p class="careers-hero-subtitle">
+                    Help us revolutionize customer service with AI. We're looking for passionate, 
+                    talented individuals to join our growing team.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Work With Us -->
+    <section class="careers-why-section">
+        <div class="container">
+            <h2 class="section-title">Why Work at StreamFlow?</h2>
+            <div class="careers-benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💼</div>
+                    <h3>Competitive Salary</h3>
+                    <p>Industry-leading compensation packages with equity options</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏥</div>
+                    <h3>Health & Wellness</h3>
+                    <p>Comprehensive health, dental, and vision insurance</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏡</div>
+                    <h3>Remote First</h3>
+                    <p>Work from anywhere with flexible hours</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📚</div>
+                    <h3>Learning Budget</h3>
+                    <p>Annual budget for courses, conferences, and books</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌴</div>
+                    <h3>Unlimited PTO</h3>
+                    <p>Take time off when you need it</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚀</div>
+                    <h3>Career Growth</h3>
+                    <p>Clear career progression paths and mentorship</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open Positions -->
+    <section class="careers-openings-section">
+        <div class="container">
+            <h2 class="section-title">Open Positions</h2>
+            <p class="section-subtitle">We're hiring for the following roles. Can't find what you're looking for? Send us your resume anyway!</p>
+            
+            <div class="careers-filter">
+                <button class="filter-btn active" data-department="all">All Departments</button>
+                <button class="filter-btn" data-department="engineering">Engineering</button>
+                <button class="filter-btn" data-department="product">Product</button>
+                <button class="filter-btn" data-department="sales">Sales & Marketing</button>
+                <button class="filter-btn" data-department="operations">Operations</button>
+            </div>
+
+            <div class="careers-jobs-list" id="jobsList">
+                <!-- Engineering -->
+                <div class="job-card" data-department="engineering">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Senior Full Stack Engineer</h3>
+                            <div class="job-meta">
+                                <span class="job-department">Engineering</span>
+                                <span class="job-location">Remote</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+                        </div>
+                        <button class="job-apply-btn" onclick="applyForJob('Senior Full Stack Engineer')">Apply Now</button>
+                    </div>
+                    <p class="job-description">
+                        We're looking for an experienced full stack engineer to build and scale our AI-powered 
+                        customer service platform. You'll work with FastAPI, React, and Azure services.
+                    </p>
+                    <div class="job-requirements">
+                        <strong>Requirements:</strong>
+                        <ul>
+                            <li>5+ years of full stack development experience</li>
+                            <li>Strong Python and JavaScript skills</li>
+                            <li>Experience with cloud platforms (Azure, AWS, or GCP)</li>
+                            <li>Knowledge of REST APIs and microservices</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="job-card" data-department="engineering">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Machine Learning Engineer</h3>
+                            <div class="job-meta">
+                                <span class="job-department">Engineering</span>
+                                <span class="job-location">Remote</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+                        </div>
+                        <button class="job-apply-btn" onclick="applyForJob('Machine Learning Engineer')">Apply Now</button>
+                    </div>
+                    <p class="job-description">
+                        Join our AI team to develop and deploy machine learning models for natural language 
+                        understanding, sentiment analysis, and conversational AI.
+                    </p>
+                    <div class="job-requirements">
+                        <strong>Requirements:</strong>
+                        <ul>
+                            <li>3+ years of ML/NLP experience</li>
+                            <li>Strong Python skills with ML frameworks (PyTorch, TensorFlow)</li>
+                            <li>Experience with LLMs and Azure OpenAI</li>
+                            <li>Knowledge of RAG and vector databases</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="job-card" data-department="engineering">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">DevOps Engineer</h3>
+                            <div class="job-meta">
+                                <span class="job-department">Engineering</span>
+                                <span class="job-location">Remote</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+                        </div>
+                        <button class="job-apply-btn" onclick="applyForJob('DevOps Engineer')">Apply Now</button>
+                    </div>
+                    <p class="job-description">
+                        Help us build and maintain scalable infrastructure on Azure. You'll work with containers, 
+                        CI/CD pipelines, and infrastructure as code.
+                    </p>
+                    <div class="job-requirements">
+                        <strong>Requirements:</strong>
+                        <ul>
+                            <li>3+ years of DevOps/SRE experience</li>
+                            <li>Strong experience with Azure (Container Apps, AKS, Functions)</li>
+                            <li>Proficiency in Docker, Kubernetes, and Terraform</li>
+                            <li>Experience with monitoring and observability tools</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Product -->
+                <div class="job-card" data-department="product">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Product Manager</h3>
+                            <div class="job-meta">
+                                <span class="job-department">Product</span>
+                                <span class="job-location">Remote</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+                        </div>
+                        <button class="job-apply-btn" onclick="applyForJob('Product Manager')">Apply Now</button>
+                    </div>
+                    <p class="job-description">
+                        Lead product strategy and roadmap for our AI customer service platform. Work closely 
+                        with engineering, design, and customers to build world-class products.
+                    </p>
+                    <div class="job-requirements">
+                        <strong>Requirements:</strong>
+                        <ul>
+                            <li>5+ years of product management experience</li>
+                            <li>Experience with B2B SaaS products</li>
+                            <li>Strong analytical and communication skills</li>
+                            <li>Understanding of AI/ML technologies is a plus</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="job-card" data-department="product">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">UX Designer</h3>
+                            <div class="job-meta">
+                                <span class="job-department">Product</span>
+                                <span class="job-location">Remote</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+                        </div>
+                        <button class="job-apply-btn" onclick="applyForJob('UX Designer')">Apply Now</button>
+                    </div>
+                    <p class="job-description">
+                        Design intuitive and beautiful user experiences for our customer service agents and 
+                        end users. Create wireframes, prototypes, and high-fidelity designs.
+                    </p>
+                    <div class="job-requirements">
+                        <strong>Requirements:</strong>
+                        <ul>
+                            <li>3+ years of UX/UI design experience</li>
+                            <li>Strong portfolio demonstrating design process</li>
+                            <li>Proficiency in Figma or similar design tools</li>
+                            <li>Experience with design systems and accessibility</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sales & Marketing -->
+                <div class="job-card" data-department="sales">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Enterprise Sales Executive</h3>
+                            <div class="job-meta">
+                                <span class="job-department">Sales & Marketing</span>
+                                <span class="job-location">Remote</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+                        </div>
+                        <button class="job-apply-btn" onclick="applyForJob('Enterprise Sales Executive')">Apply Now</button>
+                    </div>
+                    <p class="job-description">
+                        Drive revenue growth by selling our AI customer service platform to enterprise customers. 
+                        Build relationships with C-level executives and manage complex sales cycles.
+                    </p>
+                    <div class="job-requirements">
+                        <strong>Requirements:</strong>
+                        <ul>
+                            <li>5+ years of enterprise B2B SaaS sales experience</li>
+                            <li>Proven track record of exceeding quotas</li>
+                            <li>Experience selling to Fortune 500 companies</li>
+                            <li>Excellent presentation and negotiation skills</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="job-card" data-department="sales">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Content Marketing Manager</h3>
+                            <div class="job-meta">
+                                <span class="job-department">Sales & Marketing</span>
+                                <span class="job-location">Remote</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+                        </div>
+                        <button class="job-apply-btn" onclick="applyForJob('Content Marketing Manager')">Apply Now</button>
+                    </div>
+                    <p class="job-description">
+                        Create compelling content that educates, engages, and converts our target audience. 
+                        Develop content strategy, write blog posts, case studies, and whitepapers.
+                    </p>
+                    <div class="job-requirements">
+                        <strong>Requirements:</strong>
+                        <ul>
+                            <li>3+ years of B2B content marketing experience</li>
+                            <li>Excellent writing and storytelling skills</li>
+                            <li>Understanding of SEO and content distribution</li>
+                            <li>Experience with AI/tech topics is a plus</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Operations -->
+                <div class="job-card" data-department="operations">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Customer Success Manager</h3>
+                            <div class="job-meta">
+                                <span class="job-department">Operations</span>
+                                <span class="job-location">Remote</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+                        </div>
+                        <button class="job-apply-btn" onclick="applyForJob('Customer Success Manager')">Apply Now</button>
+                    </div>
+                    <p class="job-description">
+                        Ensure our customers achieve their goals with StreamFlow. Build strong relationships, 
+                        drive adoption, and identify expansion opportunities.
+                    </p>
+                    <div class="job-requirements">
+                        <strong>Requirements:</strong>
+                        <ul>
+                            <li>3+ years of customer success or account management experience</li>
+                            <li>Strong communication and problem-solving skills</li>
+                            <li>Experience with B2B SaaS products</li>
+                            <li>Technical aptitude and ability to learn new tools quickly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="job-card" data-department="operations">
+                    <div class="job-header">
+                        <div>
+                            <h3 class="job-title">Technical Support Engineer</h3>
+                            <div class="job-meta">
+                                <span class="job-department">Operations</span>
+                                <span class="job-location">Remote</span>
+                                <span class="job-type">Full-time</span>
+                            </div>
+                        </div>
+                        <button class="job-apply-btn" onclick="applyForJob('Technical Support Engineer')">Apply Now</button>
+                    </div>
+                    <p class="job-description">
+                        Provide technical support to our customers, troubleshoot issues, and work with 
+                        engineering to resolve bugs and improve product quality.
+                    </p>
+                    <div class="job-requirements">
+                        <strong>Requirements:</strong>
+                        <ul>
+                            <li>2+ years of technical support experience</li>
+                            <li>Strong troubleshooting and debugging skills</li>
+                            <li>Knowledge of APIs, webhooks, and integrations</li>
+                            <li>Excellent customer communication skills</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No jobs found message (hidden by default) -->
+            <div class="no-jobs-message" id="noJobsMessage" style="display: none;">
+                <p>No open positions found in this department. Check back soon or apply with your resume for future opportunities!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- General Application -->
+    <section class="careers-general-section">
+        <div class="container">
+            <div class="general-application-card">
+                <h2>Don't See a Perfect Fit?</h2>
+                <p>
+                    We're always looking for talented people to join our team. Send us your resume and 
+                    tell us why you'd be a great addition to StreamFlow.
+                </p>
+                <button class="btn-primary" onclick="applyForJob('General Application')">Send Resume</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">▶</span>
+                        <span class="logo-text">StreamFlow</span>
+                    </div>
+                    <p class="footer-description">
+                        Your premium destination for unlimited entertainment. Stream movies, shows, and originals anytime, anywhere.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">📺</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="/careers.html" class="active">Careers</a></li>
+                        <li><a href="#press">Press</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#device">Device Support</a></li>
+                        <li><a href="#account">Account Help</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#cookie">Cookie Policy</a></li>
+                        <li><a href="#gdpr">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 StreamFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Modal -->
+    <div class="application-modal" id="applicationModal">
+        <div class="application-modal-content">
+            <button class="modal-close" onclick="closeApplicationModal()">&times;</button>
+            <h2>Apply for <span id="modalJobTitle"></span></h2>
+            <form class="application-form" id="applicationForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn Profile</label>
+                    <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/your-profile">
+                </div>
+                <div class="form-group">
+                    <label for="resume">Resume/CV *</label>
+                    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                    <small>PDF, DOC, or DOCX (Max 5MB)</small>
+                </div>
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter</label>
+                    <textarea id="coverLetter" name="coverLetter" rows="6" placeholder="Tell us why you're a great fit..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/assets/auth.js"></script>
+    <script src="/assets/careers.js"></script>
+</body>
+</html>

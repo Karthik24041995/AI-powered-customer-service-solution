@@ -1,0 +1,61 @@
+# Azure DevOps Pipeline - Auto Deploy to Azure via Runbook
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - backend/**
+      - frontend/**
+      - requirements.txt
+      - Dockerfile
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  imageTag: '$(Build.BuildNumber)'
+
+stages:
+  - stage: TriggerDeployment
+    displayName: 'Trigger Azure Deployment'
+    jobs:
+      - job: CallRunbook
+        displayName: 'Call Azure Automation Runbook'
+        steps:
+          - task: PowerShell@2
+            displayName: 'Trigger Webhook'
+            inputs:
+              targetType: 'inline'
+              script: |
+                $webhookUrl = "$(AZURE_WEBHOOK_URL)"  # Set this in Pipeline Variables
+                $imageTag = "$(imageTag)"
+                
+                $body = @{
+                    ImageTag = $imageTag
+                    GitCommit = "$(Build.SourceVersion)"
+                    BuildId = "$(Build.BuildId)"
+                } | ConvertTo-Json
+                
+                Write-Host "Triggering Azure deployment..."
+                Write-Host "Image Tag: $imageTag"
+                
+                $response = Invoke-RestMethod -Uri $webhookUrl -Method Post -Body $body -ContentType "application/json"
+                
+                Write-Host "✅ Deployment triggered successfully!"
+                Write-Host "Job ID: $($response.JobIds[0])"
+          
+          - task: Bash@3
+            displayName: 'Deployment Status'
+            inputs:
+              targetType: 'inline'
+              script: |
+                echo "================================"
+                echo "Deployment Status"
+                echo "================================"
+                echo "Status: Triggered"
+                echo "Build: $(Build.BuildNumber)"
+                echo "Commit: $(Build.SourceVersion)"
+                echo "Monitor: Azure Portal → Automation Account → Jobs"
+                echo "================================"

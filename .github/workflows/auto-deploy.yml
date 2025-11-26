@@ -1,0 +1,69 @@
+# GitHub Actions Workflow - Auto Deploy to Azure via Runbook
+# Triggers on push to main branch
+
+name: Auto Deploy to Azure
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'requirements.txt'
+      - 'Dockerfile'
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 'Docker image tag'
+        required: false
+        default: 'latest'
+
+jobs:
+  trigger-azure-deployment:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Get short SHA
+        id: vars
+        run: echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+      
+      - name: Trigger Azure Automation Runbook
+        env:
+          WEBHOOK_URL: ${{ secrets.AZURE_WEBHOOK_URL }}
+        run: |
+          IMAGE_TAG="${{ github.event.inputs.image_tag || 'latest' }}"
+          
+          echo "Triggering Azure deployment..."
+          echo "Image Tag: $IMAGE_TAG"
+          
+          response=$(curl -X POST "$WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d "{\"ImageTag\": \"$IMAGE_TAG\", \"GitCommit\": \"${{ steps.vars.outputs.sha_short }}\"}" \
+            -w "\n%{http_code}" -s)
+          
+          http_code=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | head -n-1)
+          
+          if [ "$http_code" -eq 202 ]; then
+            echo "✅ Deployment triggered successfully!"
+            echo "Response: $body"
+          else
+            echo "❌ Deployment trigger failed with status: $http_code"
+            echo "Response: $body"
+            exit 1
+          fi
+      
+      - name: Deployment Status
+        run: |
+          echo "================================"
+          echo "Deployment Status"
+          echo "================================"
+          echo "Status: Triggered"
+          echo "Commit: ${{ steps.vars.outputs.sha_short }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Monitor: Azure Portal → Automation Account → Jobs"
+          echo "================================"

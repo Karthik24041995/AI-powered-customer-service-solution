@@ -1,0 +1,74 @@
+# Azure Logic App - Auto Deploy on Schedule or HTTP Trigger
+# Visual workflow designer in Azure Portal
+
+# Logic App Workflow Definition (JSON)
+# Deploy via Azure Portal: Logic Apps → Create → Blank Logic App
+
+{
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {},
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "Http",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "imageTag": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "Call_Automation_Runbook": {
+        "type": "Http",
+        "inputs": {
+          "method": "POST",
+          "uri": "@{parameters('AutomationWebhookUrl')}",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "ImageTag": "@{triggerBody()?['imageTag']}"
+          }
+        }
+      },
+      "Send_Notification": {
+        "type": "ApiConnection",
+        "inputs": {
+          "host": {
+            "connection": {
+              "name": "@parameters('$connections')['office365']['connectionId']"
+            }
+          },
+          "method": "post",
+          "body": {
+            "To": "your-email@company.com",
+            "Subject": "Deployment Triggered",
+            "Body": "Container App deployment started for tag: @{triggerBody()?['imageTag']}"
+          },
+          "path": "/v2/Mail"
+        },
+        "runAfter": {
+          "Call_Automation_Runbook": ["Succeeded"]
+        }
+      }
+    }
+  }
+}
+
+# Setup Instructions:
+# 1. Go to Azure Portal → Logic Apps → Create
+# 2. Name: "ai-cs-deploy-logic-app"
+# 3. Choose "Blank Logic App"
+# 4. Add HTTP Request trigger
+# 5. Add HTTP action to call Automation webhook
+# 6. (Optional) Add email/Teams notification
+# 7. Save and get Logic App URL
+# 8. Trigger with: curl -X POST <LOGIC_APP_URL> -d '{"imageTag":"v1.0.0"}'
